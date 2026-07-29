@@ -1,6 +1,6 @@
 # Developing with Agentic AI
 
-An interactive, single-file web guide to building real software with **Claude** — the agentic-AI coding assistant — from a first idea all the way to a deployed, hosted app. It's written in plain language for people who direct Claude rather than hand-write every line, and it walks through one repeatable **Plan → Build → Review → Verify** loop, phase by phase.
+An interactive, single-file web guide to building real software with **Claude** — the agentic-AI coding assistant — from a first idea all the way to a deployed, hosted app. It's written in plain language for people who direct Claude rather than hand-write every line, and it walks through the software development lifecycle, phase by phase, showing the best techniques, tips, and tricks to more effectively and efficiently create software using agentic AI.
 
 **▶ Live guide:** https://nolanscott11.github.io/Developing-with-Agentic-AI/
 
