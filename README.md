@@ -50,8 +50,11 @@ source/
 The guide's substance was synthesized from the author's own research compendium, which in turn drew on the work below. These are linked for credit and further reading — none of their material is reproduced in this repository.
 
 - **Everything Claude Code (ECC)** — an open-source framework of skills, agents, rules, hooks, and memory systems for Claude Code — https://github.com/affaan-m/ecc
-- **Anthropic — "Building Effective AI Agents"** — https://www.anthropic.com/research/building-effective-agents
+- **Anthropic — "Building Effective AI Agents"** — https://www.anthropic.com/engineering/building-effective-agents
+- **Anthropic — "How Claude Code works in large codebases: best practices and where to start"** — https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start
+- **Claude Platform docs — "Prompting Claude"** — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5
 - **Claude Code documentation** — https://code.claude.com/docs
+- **SK / QAPulse — "Claude Code Complete Guide: Features, Workflows, Best Practices & Real-World Use Cases"** — https://www.skakarh.com/blog/claude-code-complete-guide
 
 ## Credits
 
