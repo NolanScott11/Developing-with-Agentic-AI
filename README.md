@@ -59,3 +59,7 @@ The guide's substance was synthesized from the author's own research compendium,
 ## Credits
 
 Content written by **Nolan Scott**. Built with **Claude Code**.
+
+## License
+
+Released under the **MIT License** — see [`LICENSE`](./LICENSE). You're free to use, modify, and share it; just keep the copyright notice.
