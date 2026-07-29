@@ -1,0 +1,317 @@
+/*
+  Styles the verbatim guide content (original Software-Lifecycle-Guide markup)
+  to match the new design system: warm paper, one green accent, Fraunces + Instrument Sans.
+  All rules are scoped under .legacy so they never touch the shell/sidebar.
+*/
+
+:root {
+  --skip: 188 42% 31%;      /* muted teal — "small project" */
+  --skip-soft: 185 30% 90%;
+}
+
+.legacy {
+  color: hsl(var(--foreground));
+  font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+.legacy p { margin: 0.8em 0; }
+.legacy a { color: hsl(var(--primary)); }
+.legacy ul:not(.checklist) { list-style: disc; padding-left: 1.4em; margin: 0.8em 0; }
+.legacy ol:not(.checklist) { list-style: decimal; padding-left: 1.4em; margin: 0.8em 0; }
+.legacy ul:not(.checklist) li,
+.legacy ol:not(.checklist) li { margin: 0.35em 0; }
+.legacy li::marker { color: hsl(var(--muted-foreground)); }
+.legacy b,
+.legacy strong { font-weight: 700; }
+.legacy h1,
+.legacy h2,
+.legacy h3 {
+  font-family: "Fraunces", Georgia, "Iowan Old Style", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  color: hsl(var(--foreground));
+  scroll-margin-top: 20px;
+}
+/* Section headings need a real size step so they clearly stand out. */
+.legacy h2 {
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin: 1.9em 0 0.5em;
+}
+.legacy h3 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 1.5em 0 0.4em;
+}
+.legacy code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  padding: 0.1em 0.38em;
+  border-radius: 5px;
+  color: hsl(var(--primary));
+}
+
+/* ---- masthead (Phase 0) ---- */
+.legacy .masthead { text-align: center; padding: 4px 0 24px; }
+.legacy .star { display: none; }               /* drop the twinkles (decorative motion) */
+.legacy .rockewrap { display: inline-flex; margin: 4px 0 10px; }
+.legacy .rockewrap svg { width: 76px; height: 76px; filter: none; animation: none; }
+.legacy .kicker {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.14em; color: hsl(var(--muted-foreground));
+}
+.legacy .masthead .kicker::before,
+.legacy .masthead .kicker::after { content: "—"; margin: 0 10px; color: hsl(var(--ghost)); }
+.legacy .masttitle { font-size: 3.1rem; margin: 0.15em 0 0.12em; line-height: 1.04; }
+.legacy .mastsub {
+  font-family: "Fraunces", serif; font-style: italic;
+  color: hsl(var(--muted-foreground)); font-size: 1.2rem; margin: 0 auto 6px; max-width: 40ch;
+}
+
+/* ---- phase header ---- */
+.legacy .breadcrumb {
+  font-family: "Instrument Sans", sans-serif; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; color: hsl(var(--muted-foreground));
+  margin-bottom: 12px; text-transform: uppercase;
+}
+.legacy .breadcrumb b { color: hsl(var(--primary)); }
+.legacy .phasehead { display: flex; align-items: center; gap: 20px; margin-bottom: 6px; }
+.legacy .phasenum {
+  font-family: "Fraunces", serif; width: 66px; height: 66px; flex: 0 0 66px;
+  border: 1.5px solid hsl(var(--foreground) / 0.85); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 2rem;
+}
+.legacy .phasehead h1 { margin: 0; font-size: 2.2rem; line-height: 1.08; }
+.legacy .phase-sub {
+  margin: 0.2em 0 0; color: hsl(var(--muted-foreground));
+  font-family: "Fraunces", serif; font-style: italic; font-size: 1.12rem;
+}
+.legacy .skipif {
+  font-family: "Instrument Sans", sans-serif; font-size: 0.83rem; color: hsl(var(--skip));
+  background: hsl(var(--skip-soft)); display: inline-block; padding: 6px 13px;
+  margin-top: 10px; font-weight: 600; border-radius: 5px;
+}
+
+/* ---- intro / lead ---- */
+.legacy .why { margin-top: 1em; }
+.legacy .lead {
+  color: hsl(var(--muted-foreground)); font-size: 1.14rem;
+  font-family: "Fraunces", serif; font-style: italic; line-height: 1.55;
+}
+
+/* ---- miniloop pill nav ---- */
+.legacy .miniloop {
+  display: flex; gap: 4px; margin: 1.6em 0 1.2em; background: hsl(var(--muted));
+  padding: 5px; border: 1px solid hsl(var(--border)); border-radius: 10px;
+}
+.legacy .miniloop button {
+  flex: 1; min-width: 84px; border: none; background: none; color: hsl(var(--muted-foreground));
+  padding: 9px 6px; font-family: "Instrument Sans", sans-serif; font-size: 0.84rem; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+  border-radius: 7px; transition: color 0.15s, background 0.15s;
+}
+.legacy .miniloop button svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.legacy .miniloop button:hover { color: hsl(var(--foreground)); }
+.legacy .miniloop button.sel { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+
+/* ---- beat sections ---- */
+.legacy .beat {
+  background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 10px;
+  padding: 20px 22px; margin: 1em 0; box-shadow: var(--shadow-sm); scroll-margin-top: 18px;
+}
+.legacy .beat-h { display: flex; align-items: center; gap: 11px; font-size: 1.45rem; margin: 0 0 0.5em; }
+.legacy .beat-ic {
+  width: 30px; height: 30px; flex: 0 0 30px; display: flex; align-items: center; justify-content: center;
+  background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-radius: 8px;
+}
+.legacy .beat-ic svg { width: 17px; height: 17px; }
+
+/* ---- tables ---- */
+.legacy .tablewrap {
+  overflow-x: auto; border: 1px solid hsl(var(--border)); border-radius: 8px;
+  margin: 1em 0; background: hsl(var(--card));
+}
+.legacy table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.legacy th, .legacy td { text-align: left; padding: 11px 14px; border-bottom: 1px solid hsl(var(--border)); }
+.legacy th {
+  background: hsl(var(--secondary)); color: hsl(var(--muted-foreground)); font-weight: 700;
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.legacy tr:last-child td { border-bottom: none; }
+
+/* ---- say / don't-say ---- */
+.legacy .saydontsay { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 1.1em 0; }
+.legacy .sds-col {
+  padding: 15px 17px; border: 1px solid hsl(var(--border)); background: hsl(var(--card));
+  border-radius: 8px; border-top: 3px solid hsl(var(--success)); box-shadow: var(--shadow-sm);
+}
+.legacy .sds-col.bad { border-top-color: hsl(var(--danger)); }
+.legacy .sds-h {
+  font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 9px;
+}
+.legacy .sds-col.good .sds-h { color: hsl(var(--success)); }
+.legacy .sds-col.bad .sds-h { color: hsl(var(--danger)); }
+.legacy .sds-prompt {
+  background: hsl(var(--muted)); border: 1px solid hsl(var(--border)); padding: 10px 12px;
+  font-family: "Fraunces", serif; font-style: italic; font-size: 0.96rem; margin-bottom: 8px; border-radius: 6px;
+}
+.legacy .sds-prompt[data-copy] { cursor: pointer; transition: border-color 0.15s; }
+.legacy .sds-prompt[data-copy]:hover { border-color: hsl(var(--primary)); }
+.legacy .sds-why { font-size: 0.82rem; color: hsl(var(--muted-foreground)); margin: 0; }
+
+/* ---- worked example ---- */
+.legacy .example {
+  margin: 1.4em 0; background: hsl(var(--card)); border: 1px solid hsl(var(--border));
+  border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-md);
+}
+.legacy .ex-head {
+  background: hsl(var(--foreground)); color: hsl(var(--background)); font-weight: 800;
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 11px 18px;
+}
+.legacy .ex-body { padding: 18px 20px; }
+.legacy .ex-scenario {
+  font-family: "Fraunces", serif; font-style: italic; font-size: 1rem; color: hsl(var(--muted-foreground));
+  border-left: 3px solid hsl(var(--ghost)); padding-left: 13px; margin: 0 0 14px;
+}
+
+/* ---- callout boxes ---- */
+.legacy .box {
+  position: relative; background: hsl(var(--card)); border: 1px solid hsl(var(--border));
+  border-left: 3px solid hsl(var(--primary)); padding: 15px 18px 15px 56px; margin: 1.3em 0;
+  border-radius: 6px; box-shadow: var(--shadow-sm);
+}
+.legacy .box .bx-icon { position: absolute; left: 15px; top: 14px; width: 28px; font-size: 17px; line-height: 1; }
+.legacy .box .bx-h { font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.legacy .box p:first-of-type { margin-top: 0; }
+.legacy .box p:last-child { margin-bottom: 0; }
+.legacy .box.skip { border-left-color: hsl(var(--skip)); }
+.legacy .box.skip .bx-h { color: hsl(var(--skip)); }
+.legacy .box.ask { border-left-color: hsl(var(--primary)); }
+.legacy .box.ask .bx-h { color: hsl(var(--primary)); }
+.legacy pre {
+  background: hsl(var(--muted)); border: 1px solid hsl(var(--border)); padding: 12px 14px;
+  font-size: 0.84rem; margin: 8px 0 0; white-space: pre-wrap;
+  font-family: ui-monospace, Consolas, monospace; border-radius: 6px;
+}
+.legacy pre[data-copy] { cursor: pointer; transition: border-color 0.15s; }
+.legacy pre[data-copy]:hover { border-color: hsl(var(--primary)); }
+
+/* ---- go deeper ---- */
+.legacy details { border: 1px solid hsl(var(--border)); border-radius: 8px; margin: 1.3em 0; background: hsl(var(--card)); overflow: hidden; }
+.legacy summary {
+  cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: 0.94rem;
+  list-style: none; display: flex; align-items: center; gap: 11px;
+  background: hsl(var(--secondary)); transition: background 0.15s;
+}
+.legacy summary:hover { background: hsl(var(--accent)); }
+.legacy details[open] summary { border-bottom: 1px solid hsl(var(--border)); }
+.legacy summary::-webkit-details-marker { display: none; }
+/* rotating dropdown chevron (replaces the +/- marker) */
+.legacy summary::before {
+  content: ""; flex: 0 0 auto; display: inline-block; padding: 3px;
+  border: solid hsl(var(--primary)); border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); transition: transform 0.2s ease;
+  position: relative; top: -2px;
+}
+.legacy details[open] summary::before { transform: rotate(45deg); top: -1px; }
+/* explicit clickable affordance on the right */
+.legacy summary::after {
+  content: "Show"; margin-left: auto; font-family: "Instrument Sans", sans-serif;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: hsl(var(--primary));
+}
+.legacy details[open] summary::after { content: "Hide"; }
+.legacy .dcontent { padding: 2px 18px 16px; }
+.legacy .dcontent p:first-child { margin-top: 0; }
+
+/* ---- checklist ---- */
+.legacy .chk-h { font-size: 1.45rem; margin: 1.8em 0 0.5em; }
+.legacy .checklist { list-style: none; padding: 0; margin: 1em 0; }
+.legacy .checklist li {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px;
+  border: 1px solid hsl(var(--border)); border-radius: 8px; margin: 7px 0; cursor: pointer;
+  background: hsl(var(--card)); transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.legacy .checklist li:hover { border-color: hsl(var(--primary) / 0.5); transform: translateX(2px); }
+.legacy .checklist li.checked { background: hsl(var(--success-soft)); border-color: transparent; }
+.legacy .cbox {
+  width: 20px; height: 20px; flex: 0 0 20px; border: 1.5px solid hsl(var(--border));
+  border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
+  color: transparent; font-size: 12px; margin-top: 1px; transition: 0.15s;
+}
+.legacy .checklist li.checked .cbox { background: hsl(var(--success)); border-color: hsl(var(--success)); color: #fff; }
+.legacy .checklist li.checked .ctext { text-decoration: line-through; color: hsl(var(--muted-foreground)); }
+
+/* ---- mark complete ---- */
+.legacy .markbtn {
+  font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 0.86rem;
+  padding: 11px 20px; border: 1px solid hsl(var(--primary)); background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground)); border-radius: 6px; cursor: pointer; margin-top: 14px;
+  transition: filter 0.15s, background 0.15s;
+}
+.legacy .markbtn:hover { filter: brightness(0.94); }
+.legacy .markbtn.done { background: hsl(var(--success)); border-color: hsl(var(--success)); }
+
+/* original in-page prev/next is replaced by the shell's nav */
+.legacy .pagenav { display: none; }
+
+/* ---- "Level up this stage" prompts (before the Plan/Build/Review/Verify loop) ---- */
+.legacy .levelups { margin: 1.5em 0; display: flex; flex-direction: column; gap: 10px; }
+.legacy .levelup {
+  border: 1px solid hsl(var(--border)); border-left: 3px solid hsl(var(--primary));
+  background: hsl(var(--card)); border-radius: 8px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+}
+.legacy .levelup .lu-title {
+  font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 1rem;
+  margin: 0 0 5px; color: hsl(var(--foreground));
+}
+.legacy .levelup p { margin: 0 0 9px; font-size: 0.94rem; color: hsl(var(--muted-foreground)); }
+/* "Set up in this phase" — required steps, visually distinct from optional level-ups */
+.legacy .phase-setup {
+  margin: 1.5em 0;
+  border: 1px solid hsl(var(--primary) / 0.4);
+  border-radius: 10px;
+  background: hsl(var(--primary) / 0.06);
+  padding: 2px 14px 14px;
+}
+.legacy .phase-setup-h {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.1em; color: hsl(var(--primary)); padding: 13px 2px 6px;
+}
+.legacy .phase-setup .levelup { margin-top: 10px; }
+
+/* In-content links (inline references and level-up links) — clearly clickable */
+.legacy .lu-link {
+  color: hsl(var(--primary));
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary) / 0.5);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1.5px;
+  transition: text-decoration-color 0.15s, background 0.15s;
+}
+.legacy .lu-link:hover {
+  text-decoration-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+}
+.legacy .levelup .lu-link {
+  display: inline-block;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.9rem;
+}
+
+/* ---- search match highlight ---- */
+.legacy mark.search-hit {
+  background: hsl(var(--ochre-soft));
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+  box-shadow: inset 0 0 0 1px hsl(var(--ochre) / 0.45);
+}

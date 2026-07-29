@@ -1,0 +1,140 @@
+@import "./fonts.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  The Software Lifecycle Guide — design tokens
+  One system, used on every page and section:
+    · Warm paper foundation (neutral carries the page)
+    · One earned accent — deep pine green (progress, action, "done")
+    · Ochre as a sparse secondary highlight (step numbers)
+    · Oxblood for the "don't" / destructive semantic
+  No purple, no gradients, no glassmorphism. Editorial and calm.
+*/
+
+@layer base {
+  :root {
+    /* shadcn semantic tokens mapped to the paper palette */
+    --background: 42 33% 94%;         /* #f5f1e8 warm paper */
+    --foreground: 37 14% 12%;         /* #23201b warm ink */
+
+    --card: 45 52% 99%;               /* #fffdf8 surface */
+    --card-foreground: 37 14% 12%;
+
+    --popover: 45 52% 99%;
+    --popover-foreground: 37 14% 12%;
+
+    --primary: 151 40% 29%;           /* #2e6a4d pine green */
+    --primary-foreground: 45 44% 97%; /* #fbf9f4 */
+
+    --secondary: 41 32% 89%;          /* #ece5d6 soft panel */
+    --secondary-foreground: 37 14% 14%;
+
+    --muted: 41 32% 89%;              /* #ece5d6 */
+    --muted-foreground: 38 13% 39%;   /* #6f6656 */
+
+    --accent: 41 33% 85%;             /* #e7dfce hover wash */
+    --accent-foreground: 37 14% 14%;
+
+    --destructive: 6 51% 40%;         /* #9a3b32 oxblood */
+    --destructive-foreground: 45 44% 97%;
+
+    --border: 41 30% 83%;             /* #e2dac8 hairline */
+    --input: 41 30% 83%;
+    --ring: 151 40% 29%;
+
+    --radius: 0.5rem;
+
+    /* Custom semantic accents (used as hsl(var(--x))) */
+    --ochre: 34 56% 43%;              /* #ac783a step numbers, warm highlight */
+    --ochre-soft: 38 52% 90%;
+    --success: 150 37% 31%;           /* #327454 "do" / checks */
+    --success-soft: 146 30% 89%;
+    --danger: 6 51% 42%;              /* #a13e34 "don't" */
+    --danger-soft: 9 46% 92%;
+    --ghost: 40 24% 77%;              /* faint numerals */
+
+    /* soft, realistic layered shadows — no neon glow */
+    --shadow-sm: 0 1px 2px hsl(37 20% 12% / 0.05), 0 1px 3px hsl(37 20% 12% / 0.05);
+    --shadow-md: 0 4px 10px hsl(37 20% 12% / 0.06), 0 12px 24px hsl(37 20% 12% / 0.07);
+    --shadow-lg: 0 10px 22px hsl(37 20% 12% / 0.08), 0 26px 50px hsl(37 20% 12% / 0.11);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 16.5px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv01";
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype",
+      "Book Antiqua", serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: hsl(var(--foreground));
+  }
+  /* tabular figures for data / numbers */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* long-form reading measure */
+  .prose-measure {
+    max-width: 68ch;
+  }
+  .prose-measure p {
+    margin: 0.85em 0;
+  }
+  .hairline {
+    border: none;
+    border-top: 1px solid hsl(var(--border));
+  }
+  /* the eyebrow / kicker label used across every section header */
+  .kicker {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom, understated scrollbar for the sidebar */
+.thin-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: hsl(41 25% 80%);
+  border-radius: 6px;
+  border: 2px solid hsl(var(--card));
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
